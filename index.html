@@ -1,0 +1,33 @@
+<html>
+<title>MA Playlist Editer</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <h1>MA Playlist Editer</h1>
+  <div class="toolbar">
+    <label class="field">Playlist to edit
+      <input id="file" type="file" accept=".m3u,.m3u8,audio/x-mpegurl" autocomplete="off">
+    </label>
+    <label class="field">Local-track catalogue
+      <input id="catalog" type="file" accept=".m3u,.m3u8,audio/x-mpegurl" autocomplete="off">
+    </label>
+    <button id="save" disabled>Download edited file</button>
+  </div>
+
+  <div id="workspace" class="workspace">
+    <section class="panel">
+      <header>
+        <h2>Playlist</h2><span id="status">No playlist loaded</span>
+      </header>
+      <ol id="list" class="track-list"></ol>
+    </section>
+    <section id="cataloguePanel" class="panel" hidden>
+      <header>
+        <h2>Local catalogue</h2><span id="catalogStatus"></span>
+      </header>
+      <input id="catalogSearch" type="search" placeholder="Filter local tracks">
+      <ul id="catalogList" class="catalogue-list"></ul>
+    </section>
+  </div>
+</main>
+<script src="script.js"></script>
+</html>

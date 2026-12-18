@@ -1,0 +1,247 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #1d1a17;
+  color: #ded7cf;
+  font: 16px "Noto Sans", sans-serif;
+}
+
+main {
+  width: min(1200px, 100%);
+  margin: auto;
+  padding: clamp(28px, 7vw, 72px) 16px;
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+h2 {
+  margin: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  padding: 16px;
+  background: #29241f;
+}
+
+.field {
+  flex: 1 1 280px;
+}
+
+.field input {
+  display: block;
+  margin-top: 5px;
+}
+
+button,
+input::file-selector-button,
+input[type="search"] {
+  padding: 10px 13px;
+  background: #554638;
+  color: #f4eee8;
+  border: 0;
+  border-radius: 9px;
+  font: inherit;
+}
+
+button,
+input::file-selector-button {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+input::file-selector-button {
+  margin-right: 10px;
+}
+
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.workspace.with-catalogue {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.panel {
+  min-width: 0;
+  padding: 16px;
+  background: #29241f;
+}
+
+.panel header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+
+#status,
+#catalogStatus,
+.help,
+.source,
+.path {
+  color: #aaa097;
+  font-size: .85rem;
+}
+
+.source.local {
+  color: #7f776f;
+}
+
+#catalogSearch {
+  width: 100%;
+}
+
+.help {
+  margin: 10px 0;
+}
+
+.track-list,
+.catalogue-list {
+  max-height: 65vh;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.track-list > li,
+.catalogue-list > li {
+  display: grid;
+  gap: 9px;
+  align-items: center;
+  margin: 8px 0;
+  padding: 11px 12px;
+  background: #211d19;
+  border: 1px solid #413830;
+  border-radius: 10px;
+}
+
+.track-list > li {
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+}
+
+.catalogue-list > li {
+  grid-template-columns: auto minmax(0, 1fr);
+  cursor: grab;
+}
+
+.track-list {
+  min-height: 16px;
+}
+
+.catalogue-list {
+  min-height: 80px;
+}
+
+.details {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.track,
+.source,
+.path {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.grip {
+  color: #81776d;
+  font-size: 1.4rem;
+  cursor: grab;
+}
+
+li button {
+  padding: 7px 11px;
+}
+
+.replace {
+  background: #66503d;
+}
+
+.remove {
+  background: #6e3f38;
+}
+
+.selected {
+  background: #382f27 !important;
+  border-color: #a47b58 !important;
+}
+
+.dragging {
+  opacity: .4;
+}
+
+.drop-before {
+  box-shadow: inset 0 3px #a47b58;
+}
+
+.drop-after {
+  box-shadow: inset 0 -3px #a47b58;
+}
+
+.catalogue-list:empty::before {
+  display: block;
+  padding: 24px;
+  color: #81776d;
+  text-align: center;
+  border: 1px dashed #51463c;
+  border-radius: 10px;
+}
+
+.catalogue-list:empty::before {
+  content: "No matching local tracks";
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 850px) {
+  .workspace.with-catalogue {
+    grid-template-columns: 1fr;
+  }
+
+  .track-list,
+  .catalogue-list {
+    max-height: 50vh;
+  }
+}
+
+@media (max-width: 560px) {
+  .toolbar > * {
+    width: 100%;
+  }
+
+  .track-list > li {
+    grid-template-columns: 1fr auto auto;
+  }
+
+  .track-list .details {
+    grid-column: 1 / -1;
+  }
+
+  .track-list .grip {
+    display: none;
+  }
+}
